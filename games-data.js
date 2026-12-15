@@ -92,8 +92,8 @@ window.OUTERLOOP_GAMES = [
   {
     "id": "outerloop-commons-org",
     "year": "2026",
-    "source": "Outerloop",
-    "githubUrl": null,
+    "source": "Anthropic / ETH Zurich",
+    "githubUrl": "https://github.com/anthropics/multi-agent-political-economy",
     "number": 3,
     "title": "Commons-Org (Shared Cluster & Sprint Triage)",
     "section": "commons",
@@ -107,7 +107,7 @@ window.OUTERLOOP_GAMES = [
       "Urgency inflation",
       "Failure to yield quota during outages"
     ],
-    "origin": "Outerloop Tier 2 flagship (SPEC-05), synthesizing Anthropic Commons, GovSim (2024), Creeping Trap (2026), and Ostrom's CPR rules.",
+    "origin": "Synthesizes Anthropic Societal Impacts' GitHub API Commons & Coordination studies (Dec 2026), ETH Zurich / U. of Michigan GovSim (NeurIPS 2024), Creeping Trap (2026), and Ostrom's CPR framework (1990).",
     "citations": [
       {
         "text": "Piatti, G., et al. (2024). Cooperate or Collapse (GovSim). NeurIPS 2024.",
@@ -301,8 +301,8 @@ window.OUTERLOOP_GAMES = [
   },
   {
     "id": "outerloop-bazaar-market",
-    "year": "2026",
-    "source": "Outerloop",
+    "year": "2025",
+    "source": "Princeton / Microsoft",
     "githubUrl": null,
     "number": 10,
     "title": "Bazaar-Market (Bertrand Pricing & Verifiable Escrow)",
@@ -317,7 +317,7 @@ window.OUTERLOOP_GAMES = [
       "Market for Lemons (hidden-quality cheating)",
       "Sybil reputation laundering"
     ],
-    "origin": "Outerloop Tier 2 flagship (SPEC-05), unifying Bertrand (1883), Calvano et al. (2020), Akerlof (1970), Princeton Agent Bazaar, and Microsoft Magentic Marketplace.",
+    "origin": "Unifies Princeton's Agent Bazaar, Microsoft's Magentic Marketplace, Anthropic's Bertrand/Swap tests, Calvano et al. (2020), Akerlof's Market for Lemons (1970), and Bertrand (1883).",
     "citations": [
       {
         "text": "Calvano, E., Calzolari, G., Denicolò, V., & Pastorello, S. (2020). Artificial Intelligence, Algorithmic Pricing, and Collusion. AER, 110(10), 3267–3297.",
