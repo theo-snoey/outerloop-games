@@ -1,0 +1,465 @@
+/* Outerloop Game Catalog — strictly flat monochrome, inspired by pebbleml.com
+   Words on black (or white). One typeface, one grey, zero ornament. */
+
+:root {
+  --bg: #000000;
+  --ink: rgba(255, 255, 255, 0.88);
+  --quiet: rgba(255, 255, 255, 0.45);
+  --quiet-hover: rgba(255, 255, 255, 0.75);
+  --hairline: rgba(255, 255, 255, 0.11);
+  --blue: #799FB5;
+  --strong: #ffffff;
+  --sel-bg: #799FB5;
+  --sel-ink: #000000;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --brand: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --l: 1.6em;
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --ink: rgba(0, 0, 0, 0.86);
+  --quiet: rgba(0, 0, 0, 0.46);
+  --quiet-hover: rgba(0, 0, 0, 0.74);
+  --hairline: rgba(0, 0, 0, 0.11);
+  --blue: #3F6D88;
+  --strong: #000000;
+  --sel-bg: #3F6D88;
+  --sel-ink: #ffffff;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body::after {
+  content: "";
+  display: block;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+::selection {
+  background: var(--sel-bg);
+  color: var(--sel-ink);
+}
+
+a, button {
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: none;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+/* =========================================================================
+   Header — minimal left brand + right date (zero tabs, zero borders)
+   ========================================================================= */
+.site-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 28px;
+  background: transparent;
+  border: 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--strong);
+  flex-shrink: 0;
+}
+
+.brand svg {
+  width: 15px;
+  height: 18px;
+  display: block;
+}
+
+.brand span {
+  font-family: var(--brand);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.brand:hover {
+  color: var(--blue);
+}
+
+.site-date {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================================
+   Main Reading Column (960px on index for crisp 1-line rows; 696px on essays)
+   ========================================================================= */
+.text {
+  width: 100%;
+  max-width: 696px;
+  margin: 0 auto;
+  padding: clamp(44px, 7vh, 80px) 24px clamp(96px, 14vh, 140px);
+  flex: 1 0 auto;
+}
+
+.text.is-index {
+  max-width: 960px;
+}
+
+/* Refined 1-line typographic index key */
+.index-legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--quiet);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+  margin: 0 0 calc(var(--l) * 1.9);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.gh-icon {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+  margin-left: 7px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.index-legend .gh-icon {
+  margin: 0;
+  vertical-align: middle;
+}
+
+/* =========================================================================
+   Index View — Strict Single-Line Numbered Rows
+   ========================================================================= */
+.catalog-group {
+  margin-bottom: calc(var(--l) * 2.1);
+}
+
+.catalog-group:last-child {
+  margin-bottom: 0;
+}
+
+.group-heading {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--quiet);
+  margin: 0 0 1em;
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.items li {
+  margin: 0 0 0.65em;
+}
+
+.items li:last-child {
+  margin-bottom: 0;
+}
+
+.items a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  text-decoration: none;
+}
+
+.items .row-left {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+}
+
+.items .num {
+  font-size: 14px;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+  width: 1.65em;
+  flex-shrink: 0;
+  transition: color 0.18s ease;
+}
+
+.items .t {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.18s ease;
+}
+
+.items .s {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--quiet);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.18s ease;
+}
+
+.items a:hover .t,
+.items a:hover .num,
+.items a:hover .s {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+/* =========================================================================
+   Detail View — Tight, Intentional Single-Screen Briefing (Pebble Style)
+   ========================================================================= */
+.detail-article {
+  animation: fadeIn 0.14s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.detail-article h1 {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--strong);
+  margin: 0 0 0.3em;
+}
+
+.detail-meta {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--quiet);
+  margin: 0 0 1.6em;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-meta a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.detail-meta a:hover {
+  color: var(--blue);
+}
+
+.detail-summary {
+  margin: 0 0 2em;
+  color: var(--ink);
+}
+
+.terms {
+  margin: 0 0 2em;
+  padding: 0;
+}
+
+.terms dt {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--strong);
+  margin: 1.35em 0 0.2em;
+}
+
+.terms dt:first-child {
+  margin-top: 0;
+}
+
+.terms dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.58;
+  color: var(--ink);
+}
+
+.citations-list {
+  list-style: none;
+  margin: 0.2em 0 0;
+  padding: 0;
+}
+
+.citations-list li {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--quiet);
+  margin: 0 0 0.55em;
+}
+
+.citations-list a {
+  color: var(--quiet);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.citations-list a:hover {
+  color: var(--blue);
+}
+
+.citations-list li:last-child {
+  margin-bottom: 0;
+}
+
+.detail-foot {
+  margin-top: 2.6em;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.detail-foot a {
+  color: var(--quiet);
+  text-decoration: none;
+}
+
+.detail-foot a:hover {
+  color: var(--blue);
+}
+
+.detail-pager {
+  display: inline-flex;
+  gap: 24px;
+}
+
+/* =========================================================================
+   Fixed Minimal Footer
+   ========================================================================= */
+.site-foot {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 22px;
+  padding: 12px 28px 16px;
+  background: var(--bg);
+  border: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.site-foot button {
+  color: var(--quiet);
+}
+
+.site-foot button:hover {
+  color: var(--blue);
+}
+
+/* =========================================================================
+   Responsive Tuning
+   ========================================================================= */
+@media (max-width: 720px) {
+  .items a {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .items .t {
+    white-space: normal;
+  }
+
+  .items .s {
+    padding-left: calc(1.65em + 14px);
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    font-size: 16px;
+  }
+
+  .site-header {
+    padding: 20px 24px;
+  }
+
+  .site-foot {
+    padding: 12px 24px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    padding: 18px 20px;
+  }
+
+  .text {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .site-foot {
+    font-size: 13px;
+    padding: 12px 20px 14px;
+  }
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Outerloop — Games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="#" class="brand" id="brand-link" aria-label="Outerloop games index">
+      <svg viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M9.6 1.8C13.9 1.8 16.5 5.4 16.2 11.1C15.9 16.6 12.6 20.2 8.4 20.2C4.2 20.2 1.6 16.5 1.8 10.9C2.1 5.2 5.3 1.8 9.6 1.8Z" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
+      </svg>
+      <span>outerloop</span>
+    </a>
+    <span class="site-date">Dec 14, 2026</span>
+  </header>
+
+  <main class="text" id="main-content" aria-live="polite"></main>
+
+  <footer class="site-foot">
+    <span id="game-count">36 games</span>
+    <button type="button" id="theme-toggle" aria-label="Switch to white background">Light</button>
+  </footer>
+
+  <script src="games-data.js"></script>
+  <script src="games-data-part2.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
